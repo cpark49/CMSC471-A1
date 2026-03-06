@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Explorer</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+    <div class="app-header">
+        <div class="header-row">
+            <div>
+                <h1>Weather Explorer (2017)</h1>
+                <p class="intro">Explore daily weather observations across U.S. stations. Each bubble is one station-day record.</p>
+            </div>
+            <button id="darkToggle" class="btn-icon" title="Toggle dark mode">🌙</button>
+        </div>
+    </div>
+
+    <!-- Variable selectors + collapsible filters -->
+    <div class="card">
+        <div class="row">
+            <label>X <select id="xVariable" class="variable"></select></label>
+            <label>Y <select id="yVariable" class="variable"></select></label>
+            <label>Size <select id="sizeVariable" class="variable"></select></label>
+            <label>Color <select id="colorVariable" class="variable"></select></label>
+        </div>
+
+        <div id="slider-area">
+            <div id="slider"></div>
+            <div id="value">Day: 1</div>
+        </div>
+
+        <!-- Collapsed by default; defaults populated by JS after data loads -->
+        <details id="filter-details">
+            <summary>Filters</summary>
+            <div class="filters">
+                <div class="filter-row">
+                    <span class="filter-label">TMAX (&deg;F)</span>
+                    <input id="filter-tmax-min" class="filter-input" type="number" step="1" placeholder="min">
+                    <span class="filter-sep">&ndash;</span>
+                    <input id="filter-tmax-max" class="filter-input" type="number" step="1" placeholder="max">
+                </div>
+                <div class="filter-row">
+                    <span class="filter-label">PRCP (in)</span>
+                    <input id="filter-prcp-min" class="filter-input" type="number" step="0.1" placeholder="min">
+                    <span class="filter-sep">&ndash;</span>
+                    <input id="filter-prcp-max" class="filter-input" type="number" step="0.1" placeholder="max">
+                </div>
+                <div class="filter-row">
+                    <span class="filter-label">AWND (mph)</span>
+                    <input id="filter-awnd-min" class="filter-input" type="number" step="1" placeholder="min">
+                    <span class="filter-sep">&ndash;</span>
+                    <input id="filter-awnd-max" class="filter-input" type="number" step="1" placeholder="max">
+                </div>
+                <div class="filter-row">
+                    <span class="filter-label">Station</span>
+                    <input id="filter-station-q" class="filter-station" type="text" placeholder="Search...">
+                </div>
+                <div class="filter-actions">
+                    <button id="applyFilters">Apply</button>
+                    <button id="clearFilters" class="btn-secondary">Reset to defaults</button>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    <!-- Controls reference bar -->
+    <div class="controls-legend">
+        <span><kbd>Scroll</kbd> zoom in / out</span>
+        <span><kbd>Middle-drag</kbd> pan</span>
+        <span><kbd>Left-drag</kbd> brush select points</span>
+        <span><kbd>Reset Zoom</kbd> return to default view</span>
+    </div>
+
+    <!-- Main scatter plot -->
+    <div class="card">
+        <div class="chart-header">
+            <div id="chart-title"></div>
+            <button id="resetZoom">Reset Zoom</button>
+        </div>
+        <div id="vis"></div>
+        <div id="info"></div>
+    </div>
+
+    <!-- Linked views: histogram fills left column, selection list on right -->
+    <div class="card linked">
+        <div id="linked-hist">
+            <div class="hist-header">
+                <label for="histVariable">Histogram</label>
+                <select id="histVariable" class="variable"></select>
+            </div>
+            <svg id="histogram" width="100%" style="display:block; overflow:visible;"></svg>
+        </div>
+        <div id="selected-list">
+            <strong>Selected stations</strong>
+            <div id="sel-items"></div>
+        </div>
+    </div>
+
+    <!-- Write up -->
+    <div class="writeup">
+        <h2>Dataset Introduction</h2>
+        <p>
+            We chose the dataset that contains daily U.S. weather observations from 2017, sourced from the NOAA Daily Global Historical Climatology Network.
+            Each record represents a single station on a specific day and includes several quantitative measurements such as maximum temperature(TMAX), minimum temperature (TMIN),
+            average temperature (TAVG), precipitation (PRCP), and average wind speed (AWND). 
+        </p>
+
+        <p>
+            Since the dataset contains thousands of observations across locations and dates, it provides an opportunity to explore relationships between different weather variables.
+            Our goal was to create an interactive visualization that allows users to investigate relationships between weather conditions and explore how they change over time.
+        </p>
+
+        <h2>Design Goals</h2>
+        <p>
+            Our main goal was to help users explore relationships between multiple weather variables in an interactive way. 
+            Users can select which variables to compare, filter the dataset to focus on specific conditions, and inspect subsets of the data through interactive selection.
+        </p>
+
+        <p>
+            Another important goal was to reduce visual clutter. The dataset contains a large number of observations, so displaying all data at once would make the visualization difficult to interpret. 
+            We implemented a day-of-year slider that allows users to focus on one day at a time while still being able to explore trends across the year. 
+        </p>
+
+        <h2>Visualization Design</h2>
+
+        <p>
+            The main visualization is the interactive scatterplot. Scatterplots are effective for comparing relationships between quantitative variables, so they are well
+            suited for exploring weather measurements such as temperature, precipitation, and wind speed. The position of each point represents two variables selected 
+            by the user, while bubble size and color encode additional variables. 
+        </p>
+
+        <p>
+            We implemented several interaction techniques to support exploration. First, the dynamic filtering allows users to restrict the dataset by temperature, precipitation, wind speed, or station name.
+            These filters help users focus on specific subsets of the data. Second, the visualization includes zooming and panning so users can inspect dense areas of the scatterplot more closely.
+        </p>
+
+        <p>
+            Third, details-on-demand are provided through hover tooltips. When the user moves the cursor over a point, the tooltip displays information about the station, date, and weather measurements for that record.
+        </p>
+
+        <p>
+            Finally, we implemented brushing and linking between views. Users can drag across the scatterplot to select a group of points. The selected points are highlighted to indicate their selection. At the same time,
+            the histogram and station list update to reflect the selected subset of the data. This coordinated interaction allows users to move from a broad overview
+            of the dataset to a focused examination of specific observations.
+        </p>
+
+        <p>
+            During development, we considered adding a trend line to help users identify relationships between variables. However, we ultimately decided against implementing a regression line because
+            it would have increased complexity and required additional mathematical computations that could confuse users. Therefore, we chose to focus on interactive exploration through filtering, brushing, and linked views.
+        </p>
+
+        <h2>References</h2>
+        <p>
+            Dataset: NOAA Daily Global Historical Climatology Network, U.S. daily weather measurements in 2017.
+        </p>
+
+        <p>
+            Visualization libraries: D3.js, d3-simple-slider.
+        </p>
+
+        <h2>Development Process</h2>
+        <p>
+            Our development process was iterative. We first focused on loading and parsing the dataset, then implemented the main scatterplot to ensure the data was properly visualized.
+            After the initial visualization was functional, we added interaction features step by step, including the variable selectors, day-of-year slider, filtering controls, zooming and panning, tooltips, brushing, and linked views. 
+        </p>
+
+        <p>
+            Several improvements were made during testing and refinement. For example, we adjusted the histogram layout so that it better fit the available space and added default values for filters to 
+            make the visualization more user-friendly. We also spent time debugging interaction behavior to ensure that brushing, filtering, and zooming worked together consistently.
+        </p>
+
+        <p>
+            One of the more challenging aspects was coordinating multiple interactive components. Zooming, brushing, filtering, and linked views all modify the displayed data,
+            so ensuring that these features worked together without conflicts required careful debugging and testing. 
+        </p>
+
+        <p>
+            Work on the project was divided among team members across tasks such as data preparation, visualization implementation, debugging, documentation, and uploading the final deliverables.
+            In total, we estimate that the project required approximately 30 hours of work.
+        </p>
+
+        <h2>AI Usage</h2>
+        <p>
+            AI tools (Claude Code) were used to assist with debugging portions of the D3 code, brainstorming design ideas, and improving the clarity of the written documentations. 
+        </p>
+
+    </div>
+    
+
+</div>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://unpkg.com/d3-simple-slider"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

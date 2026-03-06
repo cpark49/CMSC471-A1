@@ -1,0 +1,468 @@
+/* ─── CSS custom properties (light mode defaults) ─────────────────────── */
+:root {
+    --bg:           #f4f6f8;
+    --surface:      #ffffff;
+    --border:       #e2e6ea;
+    --border-light: #eaeaea;
+    --text:         #333333;
+    --text-muted:   #666666;
+    --text-dim:     #888888;
+    --text-label:   #555555;
+    --text-heading: #222222;
+    --input-bg:     #ffffff;
+    --input-border: #cccccc;
+    --kbd-bg:       #f0f0f0;
+    --kbd-border:   #cccccc;
+    --shadow:       rgba(0,0,0,0.06);
+    --shadow-ctrl:  rgba(0,0,0,0.04);
+    --shadow-tip:   rgba(0,0,0,0.30);
+    --axis-color:   #333333;
+    --divider:      #eaeaea;
+    --sel-divider:  #f0f0f0;
+    --accent:       steelblue;
+    --accent-hover: #2c6d9c;
+    --btn-sec-bg:   #e8edf2;
+    --btn-sec-text: #444444;
+    --btn-sec-bdr:  #cccccc;
+    --btn-sec-hover:#d0d9e4;
+    --tooltip-bg:   rgba(25,25,25,0.90);
+    --icon-btn-bg:  transparent;
+    --icon-btn-bdr: #cccccc;
+}
+
+body.dark {
+    --bg:           #0f1117;
+    --surface:      #1a1d27;
+    --border:       #2e3245;
+    --border-light: #262a3a;
+    --text:         #e2e4ed;
+    --text-muted:   #9099b5;
+    --text-dim:     #6b748f;
+    --text-label:   #a0a9c0;
+    --text-heading: #f0f2fa;
+    --input-bg:     #242838;
+    --input-border: #3a4060;
+    --kbd-bg:       #2a2f42;
+    --kbd-border:   #3d4460;
+    --shadow:       rgba(0,0,0,0.35);
+    --shadow-ctrl:  rgba(0,0,0,0.20);
+    --shadow-tip:   rgba(0,0,0,0.65);
+    --axis-color:   #c0c8e0;
+    --divider:      #262a3a;
+    --sel-divider:  #262a3a;
+    --accent:       #5b9bd5;
+    --accent-hover: #4a88c2;
+    --btn-sec-bg:   #242838;
+    --btn-sec-text: #c0c8e0;
+    --btn-sec-bdr:  #3a4060;
+    --btn-sec-hover:#2e3450;
+    --tooltip-bg:   rgba(8,10,18,0.95);
+    --icon-btn-bg:  #242838;
+    --icon-btn-bdr: #3a4060;
+}
+
+/* ─── reset / base ───────────────────────────────────────────────────── */
+body {
+    background: var(--bg);
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    transition: background 0.25s, color 0.25s;
+}
+
+/* ─── layout ─────────────────────────────────────────────────────────── */
+.app {
+    max-width: 1100px;
+    margin: 36px auto;
+    padding: 20px;
+}
+
+.app-header {
+    margin-bottom: 20px;
+}
+
+.header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.app-header h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    color: var(--text-heading);
+}
+
+.intro {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.card {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 10px var(--shadow);
+    border: 1px solid var(--border);
+    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* ─── dark mode toggle ───────────────────────────────────────────────── */
+.btn-icon {
+    background: var(--icon-btn-bg);
+    border: 1px solid var(--icon-btn-bdr);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--text);
+    line-height: 1;
+    flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-icon:hover {
+    background: var(--btn-sec-hover);
+}
+
+/* ─── filters ────────────────────────────────────────────────────────── */
+#filter-details {
+    margin-top: 12px;
+}
+
+#filter-details summary {
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--text-label);
+    user-select: none;
+    list-style: none;
+    padding: 4px 0;
+}
+
+#filter-details summary::before {
+    content: '▶  ';
+    font-size: 10px;
+    display: inline-block;
+    transition: transform 0.15s;
+}
+
+#filter-details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+#filter-details summary:hover {
+    color: var(--accent);
+}
+
+.filters {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-left: 4px;
+}
+
+.filter-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-label {
+    font-size: 14px;
+    color: var(--text-label);
+    width: 90px;
+    flex-shrink: 0;
+}
+
+.filter-sep {
+    font-size: 14px;
+    color: var(--text-dim);
+}
+
+.filter-input {
+    width: 80px;
+}
+
+.filter-station {
+    width: 180px;
+    padding: 5px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.variable,
+.filter-input {
+    padding: 5px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 14px;
+}
+
+label {
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text);
+}
+
+/* ─── buttons ────────────────────────────────────────────────────────── */
+button {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.15s;
+}
+
+button:hover {
+    background: var(--accent-hover);
+}
+
+.btn-secondary {
+    background: var(--btn-sec-bg);
+    color: var(--btn-sec-text);
+    border: 1px solid var(--btn-sec-bdr);
+}
+
+.btn-secondary:hover {
+    background: var(--btn-sec-hover);
+}
+
+/* ─── slider ─────────────────────────────────────────────────────────── */
+#slider-area {
+    margin-top: 6px;
+}
+
+#slider {
+    margin-top: 8px;
+}
+
+#slider svg {
+    width: 100%;
+    display: block;
+}
+
+#value {
+    margin-top: 2px;
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--text);
+}
+
+/* ─── controls legend ────────────────────────────────────────────────── */
+.controls-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    font-size: 14px;
+    color: var(--text-label);
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 2px 6px var(--shadow-ctrl);
+    transition: background 0.25s, border-color 0.25s;
+}
+
+.controls-legend span {
+    white-space: nowrap;
+}
+
+kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    font-size: 13px;
+    font-family: monospace;
+    background: var(--kbd-bg);
+    border: 1px solid var(--kbd-border);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    color: var(--text);
+    margin-right: 3px;
+}
+
+/* ─── main chart SVG ─────────────────────────────────────────────────── */
+#vis svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+#chart-title {
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--text-heading);
+    letter-spacing: 0.01em;
+    flex: 1;
+    text-align: center;
+}
+
+#info {
+    margin-top: 7px;
+    font-size: 13px;
+    color: var(--text-dim);
+    min-height: 18px;
+}
+
+#info a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+#info a:hover {
+    text-decoration: underline;
+}
+
+/* ─── linked panel ───────────────────────────────────────────────────── */
+.linked {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+    min-height: 280px;
+}
+
+#linked-hist {
+    flex: 3 1 320px;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    padding-right: 16px;
+    border-right: 1px solid var(--divider);
+}
+
+#linked-hist strong,
+#selected-list strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--text-label);
+}
+
+.hist-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-label);
+}
+
+#histogram {
+    flex: 1;
+    min-height: 200px;
+}
+
+#selected-list {
+    flex: 2 1 200px;
+    overflow-y: auto;
+    max-height: 320px;
+    font-size: 14px;
+    padding-left: 16px;
+}
+
+#sel-items > div {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--sel-divider);
+    line-height: 1.5;
+    color: var(--text);
+}
+
+#sel-items > div:last-child {
+    border-bottom: none;
+}
+
+/* ─── scatter points ─────────────────────────────────────────────────── */
+.points {
+    stroke: #333;
+    stroke-opacity: 0.15;
+}
+
+body.dark .points {
+    stroke: #fff;
+    stroke-opacity: 0.12;
+}
+
+.selected {
+    stroke: black;
+    stroke-width: 2px;
+}
+
+body.dark .selected {
+    stroke: white;
+    stroke-width: 2px;
+}
+
+.dimmed {
+    opacity: 0.15;
+}
+
+/* ─── tooltip ────────────────────────────────────────────────────────── */
+#tooltip {
+    position: absolute;
+    background: var(--tooltip-bg);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    pointer-events: none;
+    line-height: 1.65;
+    z-index: 100;
+    box-shadow: 0 3px 10px var(--shadow-tip);
+}
+
+/* ─── SVG dark mode background ───────────────────────────────────────── */
+body.dark #vis .svg-bg {
+    fill: #141720;
+
+    
+}
+
+.writeup h2 {
+    margin-top: 0;
+    color: var(--text-heading);
+    font-size: 18px;
+}
+
+.writeup p {
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 16px;
+}
