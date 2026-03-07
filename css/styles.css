@@ -482,11 +482,11 @@ body.dark #vis .svg-bg {
 }
 
 .writeup h2 {
-    margin: 0 0 12px;
-    padding-bottom: 8px;
+    margin: 0 0 16px;
+    padding-bottom: 10px;
     font-size: 20px;
     color: var(--text-heading);
-    border-bottom: 1px solid var(--divider);
+    border-bottom: 2px solid #999;
 }
 
 .writeup p {
