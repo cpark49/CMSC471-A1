@@ -455,14 +455,48 @@ body.dark #vis .svg-bg {
     
 }
 
-.writeup h2 {
-    margin-top: 0;
+.writeup {
+    padding: 26px 30px;
+}
+
+.writeup-title {
+    margin: 0 0 6px;
+    font-size: 28px;
     color: var(--text-heading);
-    font-size: 18px;
+    letter-spacing: 0.01em;
+}
+
+.writeup-subtitle {
+    margin: 0 0 24px;
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.writeup-section {
+    margin-bottom: 30px;
+}
+
+.writeup-section:last-child {
+    margin-bottom: 0;
+}
+
+.writeup h2 {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    font-size: 20px;
+    color: var(--text-heading);
+    border-bottom: 1px solid var(--divider);
 }
 
 .writeup p {
-    line-height: 1.7;
+    margin: 0 0 14px;
+    max-width: 860px;
+    font-size: 15px;
+    line-height: 1.85;
     color: var(--text);
-    margin-bottom: 16px;
+}
+
+.writeup strong {
+    color: var(--text-heading);
 }

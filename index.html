@@ -101,91 +101,128 @@
 
     <!-- Write up -->
     <div class="writeup">
+        <h1 class="writeup-title">Project Write-up</h1>
+        <p class="writeup-subtitle">
+        Dataset overview, design rationale, implemented interactions, references, development process, and AI usage.
+        </p>
+
+        <section class ="writeup-section">
         <h2>Dataset Introduction</h2>
-        <p>
-            We chose the dataset that contains daily U.S. weather observations from 2017, sourced from the NOAA Daily Global Historical Climatology Network.
-            Each record represents a single station on a specific day and includes several quantitative measurements such as maximum temperature(TMAX), minimum temperature (TMIN),
-            average temperature (TAVG), precipitation (PRCP), and average wind speed (AWND). 
-        </p>
+            <p>
+                We chose the dataset that contains daily U.S. weather observations from 2017, sourced from the NOAA Daily Global Historical Climatology Network.
+                Each record represents a single station on a specific day and includes several quantitative measurements such as maximum temperature (TMAX), minimum temperature (TMIN),
+                average temperature (TAVG), precipitation (PRCP), and average wind speed (AWND). 
+            </p>
 
-        <p>
-            Since the dataset contains thousands of observations across locations and dates, it provides an opportunity to explore relationships between different weather variables.
-            Our goal was to create an interactive visualization that allows users to investigate relationships between weather conditions and explore how they change over time.
-        </p>
+            <p>
+                Since the dataset contains thousands of observations across locations and dates, it provides an opportunity to explore relationships between different weather variables.
+                Our goal was to create an interactive visualization that allows users to investigate relationships between weather conditions and explore how they change over time.
+            </p>
+        </section>
 
-        <h2>Design Goals</h2>
-        <p>
-            Our main goal was to help users explore relationships between multiple weather variables in an interactive way. 
-            Users can select which variables to compare, filter the dataset to focus on specific conditions, and inspect subsets of the data through interactive selection.
-        </p>
+        <section class="writeup-section">
+            <h2>Design Goals</h2>
+            <p>
+                Our main design goal was to help users explore relationships between multiple weather variables in an interactive way. 
+                Users can select which variables to compare, filter the dataset to focus on specific conditions, and inspect subsets of the data through interactive selection.
+            </p>
 
-        <p>
-            Another important goal was to reduce visual clutter. The dataset contains a large number of observations, so displaying all data at once would make the visualization difficult to interpret. 
-            We implemented a day-of-year slider that allows users to focus on one day at a time while still being able to explore trends across the year. 
-        </p>
+            <p>
+                The dataset contains a large number of observations, so displaying all data at once would make the visualization difficult to interpret. 
+                To make the visualization more focused and easier to interpret, we restricted the variables used from the original dataset. Measurements such as snowfall, snow depth, fastest 5-second wind speed, and wind directions were removed. 
+                These variables were excluded to simplify the interface, reduce visual clutter, and keep the exploration centered on a smaller set of weather variables that are easier to compare directly. 
+            </p>
+        </section>
 
-        <h2>Visualization Design</h2>
+        <section class="writeup-section">
+            <h2>Visualization Design</h2>
 
-        <p>
-            The main visualization is the interactive scatterplot. Scatterplots are effective for comparing relationships between quantitative variables, so they are well
-            suited for exploring weather measurements such as temperature, precipitation, and wind speed. The position of each point represents two variables selected 
-            by the user, while bubble size and color encode additional variables. 
-        </p>
+            <p>
+                The main visualization is the interactive scatterplot. Scatterplots are effective for comparing relationships between quantitative variables, so they are well
+                suited for exploring weather measurements such as temperature, precipitation, and wind speed. The position of each point represents two variables selected 
+                by the user, while bubble size and color encode additional variables. 
+            </p>
 
-        <p>
-            We implemented several interaction techniques to support exploration. First, the dynamic filtering allows users to restrict the dataset by temperature, precipitation, wind speed, or station name.
-            These filters help users focus on specific subsets of the data. Second, the visualization includes zooming and panning so users can inspect dense areas of the scatterplot more closely.
-        </p>
+            <p>
+                Our design goal was to give users flexibility when exploring the dataset. Instead of fixing the variables shown in the chart, users can customize which variables appear 
+                on each axis, which variable controls bubble size, and which variable determines color. This allows users to investigate different relationships in the data and focus on patterns 
+                that are personally interesting to them. 
+            </p>
 
-        <p>
-            Third, details-on-demand are provided through hover tooltips. When the user moves the cursor over a point, the tooltip displays information about the station, date, and weather measurements for that record.
-        </p>
+            <p>
+                Several interaction techniques were implemented to support exploration. Dynamic filters allow users to restrict the dataset by temperature,
+                precipitation, wind speed, or station name. These filters allow users to focus on subsets of the data that match specific conditions.
+            </p>
 
-        <p>
-            Finally, we implemented brushing and linking between views. Users can drag across the scatterplot to select a group of points. The selected points are highlighted to indicate their selection. At the same time,
-            the histogram and station list update to reflect the selected subset of the data. This coordinated interaction allows users to move from a broad overview
-            of the dataset to a focused examination of specific observations.
-        </p>
+            <p>
+                Zooming and panning allow users to closely inspect dense areas of the scatterplot. Hover tooltips provide details-on-demand by displaying information about the station, date, and
+                weather measurements when the cursor hovers over a point.
+            </p>
 
-        <p>
-            During development, we considered adding a trend line to help users identify relationships between variables. However, we ultimately decided against implementing a regression line because
-            it would have increased complexity and required additional mathematical computations that could confuse users. Therefore, we chose to focus on interactive exploration through filtering, brushing, and linked views.
-        </p>
+            <p>
+                We implemented brushing and linking between views. Users can drag across the scatterplot to select a group of points. The selected points are highlighted to indicate their selection. At the same time,
+                the histogram and station list update to reflect the selected subset of the data. This coordinated interaction allows users to move from a broad overview
+                of the dataset to a focused examination of specific observations.
+            </p>
 
-        <h2>References</h2>
-        <p>
-            Dataset: NOAA Daily Global Historical Climatology Network, U.S. daily weather measurements in 2017.
-        </p>
+            <p>
+                To reduce cognitive load and maintain good performance, the scatterplot does not display every observation by default. Instead, a representative sample of approximately 500 points 
+                is shown for each day out of roughly 1500 possible records. Users can choose to display all points if they want to see the full dataset for that day. 
+            </p>
 
-        <p>
-            Visualization libraries: D3.js, d3-simple-slider.
-        </p>
+            <p>
+                During development, we considered adding a trend line to help users identify relationships between variables. However, we ultimately decided against implementing a regression line because
+                it would have increased complexity and required additional mathematical computations that would have been difficult to implement. Therefore, we chose to focus on interactive exploration through filtering, brushing, and linked views.
+            </p>
 
+            <p>
+                An optional dark mode was also implemented. This feature allows users to switch the interface to a darker color scheme, which can reduce visual strain and improve accessibility
+                for users who prefer darker displays. (Note: the dark mode toggle is located in the top right corner of the header, represented by a moon icon. Clicking this button will switch between light and dark themes.)
+            </p>
+        </section>
+
+        <section class="writeup-section">
+            <h2>References</h2>
+            <p>
+                Dataset: NOAA Daily Global Historical Climatology Network, U.S. daily weather measurements in 2017.
+            </p>
+
+            <p>
+                Visualization libraries: D3.js, d3-simple-slider.
+            </p>
+        </section>
+
+        <section class="writeup-section">
         <h2>Development Process</h2>
-        <p>
-            Our development process was iterative. We first focused on loading and parsing the dataset, then implemented the main scatterplot to ensure the data was properly visualized.
-            After the initial visualization was functional, we added interaction features step by step, including the variable selectors, day-of-year slider, filtering controls, zooming and panning, tooltips, brushing, and linked views. 
-        </p>
+            <p>
+                Our development process was iterative. We first focused on loading and parsing the dataset, then implemented the main scatterplot to ensure the data was properly visualized.
+                After the initial visualization was functional, we added interaction features step by step, including the variable selectors, day-of-year slider, filtering controls, zooming and panning, tooltips, brushing, and linked views. 
+            </p>
 
-        <p>
-            Several improvements were made during testing and refinement. For example, we adjusted the histogram layout so that it better fit the available space and added default values for filters to 
-            make the visualization more user-friendly. We also spent time debugging interaction behavior to ensure that brushing, filtering, and zooming worked together consistently.
-        </p>
+            <p>
+                Several improvements were made during testing and refinement. For example, we adjusted the histogram layout so that it better fit the available space and added default values for filters to 
+                make the visualization more user-friendly. We also spent time debugging interaction behavior to ensure that brushing, filtering, and zooming worked together consistently.
+            </p>
 
-        <p>
-            One of the more challenging aspects was coordinating multiple interactive components. Zooming, brushing, filtering, and linked views all modify the displayed data,
-            so ensuring that these features worked together without conflicts required careful debugging and testing. 
-        </p>
+            <p>
+                One of the more challenging aspects was coordinating multiple interactive components. Zooming, brushing, filtering, and linked views all modify the displayed data,
+                so ensuring that these features worked together without conflicts required careful debugging and testing. 
+            </p>
 
-        <p>
-            Work on the project was divided among team members across tasks such as data preparation, visualization implementation, debugging, documentation, and uploading the final deliverables.
-            In total, we estimate that the project required approximately 30 hours of work.
-        </p>
+            <p>
+                Work on the project was divided among team members across tasks such as data preparation, visualization implementation, debugging, documentation, and uploading the final deliverables.
+                In total, we estimate that the project required approximately 30 hours of work.
+            </p>
+        </section>
 
-        <h2>AI Usage</h2>
-        <p>
-            AI tools (Claude Code) were used to assist with debugging portions of the D3 code, brainstorming design ideas, and improving the clarity of the written documentations. 
-        </p>
+        <section class="writeup-section">
+            <h2>AI Usage</h2>
+            <p>
+                AI tools (Claude Code) were used to assist with debugging portions of the D3 code, brainstorming design ideas, and improving the clarity of the written
+                documentation. Claude was also used to explore different approaches for implementing interactions such as brushing and linked views. However, all final
+                code and design decisions were made by the team members, and AI was only used as a supplementary tool to support the development process.
+            </p>
+        </section>
 
     </div>
     
